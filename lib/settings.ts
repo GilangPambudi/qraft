@@ -75,4 +75,4 @@ export function useSettings() {
   };
 }
 
-export const themeBootScript = `(function(){try{var t=localStorage.getItem("${THEME_KEY}")||"system";var d=t==="dark"||(t==="system"&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.dataset.theme=d?"dark":"light";var l=localStorage.getItem("${LANG_KEY}");if(l==="id"){var h=document.documentElement;h.lang="id";h.classList.add("lang-wait");setTimeout(function(){h.classList.remove("lang-wait")},1500)}}catch(e){}})();`;
+export const themeBootScript = `(function(){try{if(typeof navigator.share!=="function")document.documentElement.classList.add("no-share");var t=localStorage.getItem("${THEME_KEY}")||"system";var d=t==="dark"||(t==="system"&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.dataset.theme=d?"dark":"light";var l=localStorage.getItem("${LANG_KEY}");if(l==="id"){var h=document.documentElement;h.lang="id";h.classList.add("lang-wait");setTimeout(function(){h.classList.remove("lang-wait")},1500)}}catch(e){}})();`;

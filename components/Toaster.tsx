@@ -7,10 +7,10 @@ export function Toaster({ theme }: { theme: Theme }) {
   return (
     <Sonner
       theme={theme}
-      position="top-right"
+      position="top-center"
       richColors
       duration={3200}
-      offset={{ top: 88, right: "max(32px, calc((100vw - 1200px) / 2 + 24px))" }}
+      offset={{ top: 88 }}
       mobileOffset={16}
       style={
         {
@@ -20,7 +20,7 @@ export function Toaster({ theme }: { theme: Theme }) {
           "--success-bg": "var(--ok-bg)",
           "--success-border": "var(--ok)",
           "--success-text": "var(--ok)",
-          "--error-bg": "var(--error-bg)",
+          "--error-bg": "var(--error-soft)",
           "--error-border": "var(--error)",
           "--error-text": "var(--error)",
           "--warning-bg": "var(--warn-bg)",

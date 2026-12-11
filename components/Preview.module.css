@@ -144,9 +144,17 @@
 }
 
 .secondary {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  display: flex;
   gap: 8px;
+}
+
+.secondary button {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+:global(html.no-share) .share {
+  display: none;
 }
 
 .secondary button {

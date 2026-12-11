@@ -168,8 +168,7 @@ export function StylePanel({ q, L, onPresets, onReset }: P & { onPresets: () => 
             value={style.dotColor}
             swatches={DOT_SWATCHES}
             onChange={(dotColor) => set({ dotColor })}
-            hexLabel={L.hex}
-            hexError={L.hexError}
+            L={L}
           />
         )}
         <Switch label={L.gradient} sub={L.gradientSub} checked={style.gradient} onChange={(gradient) => set({ gradient })} />
@@ -184,8 +183,8 @@ export function StylePanel({ q, L, onPresets, onReset }: P & { onPresets: () => 
               ]}
               onChange={(gradientKind) => set({ gradientKind })}
             />
-            <ColorField label={L.gFrom} value={style.gradientFrom} swatches={GRADIENT_FROM} onChange={(gradientFrom) => set({ gradientFrom })} hexLabel={L.hex} hexError={L.hexError} />
-            <ColorField label={L.gTo} value={style.gradientTo} swatches={GRADIENT_TO} onChange={(gradientTo) => set({ gradientTo })} hexLabel={L.hex} hexError={L.hexError} />
+            <ColorField label={L.gFrom} value={style.gradientFrom} swatches={GRADIENT_FROM} onChange={(gradientFrom) => set({ gradientFrom })} L={L} />
+            <ColorField label={L.gTo} value={style.gradientTo} swatches={GRADIENT_TO} onChange={(gradientTo) => set({ gradientTo })} L={L} />
             {style.gradientKind === "linear" && (
               <Slider
                 label={L.rotation}
@@ -204,7 +203,7 @@ export function StylePanel({ q, L, onPresets, onReset }: P & { onPresets: () => 
       <Group title={L.bgColor}>
         <Switch label={L.transparent} sub={L.transparentSub} checked={style.transparent} onChange={(transparent) => set({ transparent })} />
         {!style.transparent && (
-          <ColorField label={L.bgColor} value={style.bgColor} swatches={BG_SWATCHES} onChange={(bgColor) => set({ bgColor })} hexLabel={L.hex} hexError={L.hexError} />
+          <ColorField label={L.bgColor} value={style.bgColor} swatches={BG_SWATCHES} onChange={(bgColor) => set({ bgColor })} L={L} />
         )}
       </Group>
 

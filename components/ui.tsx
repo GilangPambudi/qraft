@@ -1,7 +1,9 @@
 "use client";
 
 import { useState } from "react";
+import type { Strings } from "@/lib/i18n";
 import { isHex } from "@/lib/qr";
+import { ColorDialog } from "./ColorDialog";
 import styles from "./ui.module.css";
 
 export function Group({ title, sub, children, action }: { title?: string; sub?: string; children: React.ReactNode; action?: React.ReactNode }) {
@@ -133,19 +135,20 @@ export function ColorField({
   value,
   swatches,
   onChange,
-  hexLabel,
-  hexError,
+  L,
 }: {
   label: string;
   value: string;
   swatches: string[];
   onChange: (v: string) => void;
-  hexLabel: string;
-  hexError: string;
+  L: Strings;
 }) {
   const [draft, setDraft] = useState<string | null>(null);
+  const [picking, setPicking] = useState(false);
   const text = draft ?? value.toUpperCase();
   const bad = draft !== null && !isHex(draft);
+  const custom = !swatches.includes(value.toLowerCase());
+  const hexLabel = L.hex;
   return (
     <div className={styles.color}>
       <span className={styles.label}>{label}</span>
@@ -165,18 +168,37 @@ export function ColorField({
             }}
           />
         ))}
-        <label className={styles.picker} aria-label={label}>
-          <input
-            type="color"
-            value={value}
-            onChange={(e) => {
-              setDraft(null);
-              onChange(e.target.value);
-            }}
-          />
-          <span />
-        </label>
+        <button
+          className={styles.picker}
+          data-custom={custom}
+          data-active={custom}
+          aria-label={L.customColour}
+          style={custom ? { background: value } : undefined}
+          onClick={() => setPicking(true)}
+        />
       </div>
+      {picking && (
+        <ColorDialog
+          title={`${L.pickColour}: ${label}`}
+          value={value}
+          onClose={() => setPicking(false)}
+          onApply={(hex) => {
+            setDraft(null);
+            onChange(hex);
+            setPicking(false);
+          }}
+          labels={{
+            apply: L.apply,
+            cancel: L.cancel,
+            close: L.close,
+            hex: L.hex,
+            hexError: L.hexError,
+            hue: L.hue,
+            area: L.colourArea,
+            pick: L.eyedropper,
+          }}
+        />
+      )}
       <div className={styles.hexRow}>
         <span className={styles.hexTag}>{hexLabel}</span>
         <input
@@ -195,7 +217,7 @@ export function ColorField({
           onBlur={() => setDraft(null)}
         />
       </div>
-      {bad && <Hint tone="error">{hexError}</Hint>}
+      {bad && <Hint tone="error">{L.hexError}</Hint>}
     </div>
   );
 }

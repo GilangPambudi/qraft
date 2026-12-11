@@ -21,7 +21,7 @@
   --warn: #b45309;
   --warn-bg: #fffbeb;
   --error: #dc2626;
-  --error-bg: #fef2f2;
+  --error-soft: #fef2f2;
   --checker: #e5e7eb;
   --float: rgba(255, 255, 255, 0.8);
   --scrim: rgba(17, 24, 39, 0.42);
@@ -51,7 +51,7 @@
   --warn: #fbbf24;
   --warn-bg: #262626;
   --error: #f87171;
-  --error-bg: #262626;
+  --error-soft: #262626;
   --checker: #262626;
   --float: rgba(10, 10, 10, 0.8);
   --scrim: rgba(0, 0, 0, 0.6);

@@ -68,9 +68,30 @@
 .dialogBody {
   margin: 8px 0 0;
   padding: 0 20px 20px;
+}
+
+.text {
+  margin: 0;
   font-size: 15px;
   line-height: 1.55;
   color: var(--body);
+}
+
+.primary {
+  height: 44px;
+  padding: 0 18px;
+  border-radius: 9999px;
+  font-size: 15px;
+  font-weight: 600;
+  background: var(--action);
+  color: var(--on-action);
+  transition: background-color 300ms ease;
+}
+
+@media (hover: hover) {
+  .primary:hover {
+    background: var(--action-hover);
+  }
 }
 
 .dialogFoot {

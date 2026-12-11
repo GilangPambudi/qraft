@@ -232,7 +232,7 @@
 }
 
 .swatch,
-.picker span {
+.picker {
   display: block;
   width: 36px;
   height: 36px;
@@ -240,34 +240,26 @@
   border: 1px solid var(--border);
 }
 
-.swatch[data-active="true"] {
+.swatch[data-active="true"],
+.picker[data-active="true"] {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
 
 .picker {
   position: relative;
-  cursor: pointer;
-}
-
-.picker input {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  width: 100%;
-  height: 100%;
-  cursor: pointer;
-}
-
-.picker span {
   border-style: dashed;
   border-color: var(--muted);
-  background: var(--chip) !important;
-  position: relative;
+  background: var(--chip);
 }
 
-.picker span::before,
-.picker span::after {
+.picker[data-custom="true"] {
+  border-style: solid;
+  border-color: var(--border);
+}
+
+.picker[data-custom="false"]::before,
+.picker[data-custom="false"]::after {
   content: "";
   position: absolute;
   left: 50%;
@@ -279,7 +271,7 @@
   transform: translate(-50%, -50%);
 }
 
-.picker span::after {
+.picker[data-custom="false"]::after {
   transform: translate(-50%, -50%) rotate(90deg);
 }
 

@@ -93,7 +93,7 @@ export function Preview({
             <CopyIcon size={18} />
             {L.copyImage}
           </button>
-          <button disabled={off} onClick={() => onAction("share")}>
+          <button className={styles.share} disabled={off} onClick={() => onAction("share")}>
             <ShareIcon size={18} />
             {L.share}
           </button>
