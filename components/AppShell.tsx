@@ -17,7 +17,9 @@ import {
   SettingsIcon,
   TrashIcon,
 } from "./Icons";
-import { Dialog, Toasts, type ToastData } from "./Overlays";
+import { toast as sonner } from "sonner";
+import { Dialog } from "./Overlays";
+import { Toaster } from "./Toaster";
 import { ContentPanel, ExportPanel, LogoPanel, StylePanel } from "./Panels";
 import { Preview, type ExportAction } from "./Preview";
 import { Sheet } from "./Sheet";
@@ -59,7 +61,6 @@ export function AppShell() {
   const [dragging, setDragging] = useState(false);
   const [sheet, setSheet] = useState<SheetKind>(null);
   const [dialog, setDialog] = useState<DialogKind>(null);
-  const [toasts, setToasts] = useState<ToastData[]>([]);
   const [pngSize, setPngSize] = useState(1024);
   const [fileName, setFileName] = useState("");
   const [busy, setBusy] = useState(false);
@@ -71,13 +72,11 @@ export function AppShell() {
   const panelRefs = useRef<(HTMLElement | null)[]>([]);
   const gesture = useRef<{ x: number; y: number; t: number; on: boolean; w: number } | null>(null);
   const blockClick = useRef(false);
-  const toastSeq = useRef(0);
 
-  const toast = useCallback((text: string, tone: ToastData["tone"] = "ok", action?: ToastData["action"]) => {
-    const id = ++toastSeq.current;
-    setToasts((t) => [...t.slice(-2), { id, text, tone, action }]);
+  const toast = useCallback((text: string, tone: "ok" | "error" = "ok") => {
+    if (tone === "error") sonner.error(text);
+    else sonner.success(text);
   }, []);
-  const dropToast = useCallback((id: number) => setToasts((t) => t.filter((x) => x.id !== id)), []);
   const closeSheet = useCallback(() => setSheet(null), []);
   const closeDialog = useCallback(() => setDialog(null), []);
 
@@ -536,7 +535,7 @@ export function AppShell() {
         />
       )}
 
-      <Toasts items={toasts} onDone={dropToast} />
+      <Toaster theme={theme} />
     </div>
   );
 }

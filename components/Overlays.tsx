@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { AlertIcon, CheckIcon, CloseIcon } from "./Icons";
+import { CloseIcon } from "./Icons";
 import styles from "./Overlays.module.css";
 
 export function Dialog({
@@ -61,45 +61,3 @@ export function Dialog({
   );
 }
 
-export type ToastData = { id: number; text: string; tone: "ok" | "error" | "info"; action?: { label: string; run: () => void } };
-
-export function Toasts({ items, onDone }: { items: ToastData[]; onDone: (id: number) => void }) {
-  return (
-    <div className={styles.toasts} aria-live="polite">
-      {items.map((t) => (
-        <Toast key={t.id} t={t} onDone={onDone} />
-      ))}
-    </div>
-  );
-}
-
-function Toast({ t, onDone }: { t: ToastData; onDone: (id: number) => void }) {
-  const [shown, setShown] = useState(false);
-  useEffect(() => {
-    const a = requestAnimationFrame(() => setShown(true));
-    const b = setTimeout(() => setShown(false), t.action ? 8000 : 3200);
-    const c = setTimeout(() => onDone(t.id), t.action ? 8300 : 3500);
-    return () => {
-      cancelAnimationFrame(a);
-      clearTimeout(b);
-      clearTimeout(c);
-    };
-  }, [t, onDone]);
-  return (
-    <div className={styles.toast} data-tone={t.tone} data-shown={shown} role="status">
-      {t.tone === "error" ? <AlertIcon size={16} /> : <CheckIcon size={16} />}
-      <span className={styles.toastText}>{t.text}</span>
-      {t.action && (
-        <button
-          className={styles.toastAction}
-          onClick={() => {
-            t.action?.run();
-            onDone(t.id);
-          }}
-        >
-          {t.action.label}
-        </button>
-      )}
-    </div>
-  );
-}

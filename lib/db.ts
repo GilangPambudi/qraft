@@ -55,6 +55,9 @@ export async function listHistory() {
 export async function addHistory(entry: HistoryEntry) {
   const d = await db();
   const tx = d.transaction("history", "readwrite");
+  const key = JSON.stringify(entry.config);
+  const all = await tx.store.getAll();
+  await Promise.all(all.filter((h) => JSON.stringify(h.config) === key).map((h) => tx.store.delete(h.id)));
   await tx.store.put(entry);
   let count = await tx.store.count();
   let cursor = await tx.store.index("createdAt").openCursor();
