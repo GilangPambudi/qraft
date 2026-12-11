@@ -149,16 +149,17 @@
   gap: 8px;
 }
 
-.secondary[data-count="2"] {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
 .secondary button {
   border: 1px solid var(--border);
   background: var(--bg);
   font-size: 14px;
   padding: 0 8px;
   overflow: hidden;
+}
+
+.primary svg,
+.secondary svg {
+  flex: none;
 }
 
 .secondary button:hover:not(:disabled) {
@@ -190,7 +191,6 @@
 
 @media (min-width: 768px) {
   .stage {
-    width: 100%;
-    max-width: 320px;
+    width: min(100%, 320px, max(160px, calc(100dvh - 420px)));
   }
 }

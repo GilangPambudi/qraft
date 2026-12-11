@@ -8,13 +8,16 @@
   position: sticky;
   top: 0;
   z-index: 10;
+  flex: none;
+  background: var(--page);
+}
+
+.headerInner {
   height: 64px;
   padding: 0 8px 0 20px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  flex: none;
-  background: var(--page);
 }
 
 .wordmark {
@@ -129,39 +132,9 @@
   color: var(--on-action);
 }
 
-.wideMain {
-  display: grid;
-  grid-template-columns: 320px minmax(0, 1fr);
-  align-items: start;
-  gap: 32px;
-  padding: 24px 32px 48px;
-  width: 100%;
-  max-width: 1200px;
-  margin: 0 auto;
-}
-
-.wideAside {
-  position: sticky;
-  top: 96px;
-}
-
-.sections {
-  display: flex;
-  flex-direction: column;
-  gap: 32px;
-  max-width: 640px;
-}
-
-.section {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  scroll-margin-top: 96px;
-}
-
 .sectionTitle {
+  display: none;
   margin: 0;
-  display: flex;
   align-items: center;
   gap: 10px;
   font-size: 20px;
@@ -389,15 +362,66 @@ button.row:hover {
   }
 
   .header {
-    height: 72px;
-    padding: 0 24px 0 32px;
     border-bottom: 1px solid var(--border);
     background: var(--bg);
+  }
+
+  .headerInner {
+    height: 72px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px 0 32px;
+  }
+
+  .main {
+    display: grid;
+    grid-template-columns: 320px minmax(0, 1fr);
+    align-items: start;
+    gap: 32px;
+    padding: 24px 32px 48px;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .aside {
+    position: sticky;
+    top: 97px;
+  }
+
+  .viewport {
+    height: auto !important;
+    margin: 0;
+    overflow: visible;
+  }
+
+  .track {
+    width: 100%;
+    flex-direction: column;
+    gap: 32px;
+    transform: none !important;
+    transition: none;
+  }
+
+  .panel {
+    width: 100%;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .sectionTitle {
+    display: flex;
+  }
+
+  .bottomNav {
+    display: none;
   }
 }
 
 @media (min-width: 1024px) {
-  .wideMain {
+  .main {
     grid-template-columns: 400px minmax(0, 1fr);
     gap: 48px;
   }

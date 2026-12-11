@@ -1,14 +1,12 @@
 "use client";
 
-import { useEffect, useRef, useSyncExternalStore } from "react";
+import { useEffect, useRef } from "react";
 import type QRCodeStyling from "qr-code-styling";
 import { loadEngine, toOptions } from "@/lib/engine";
 import { fmt, type Strings } from "@/lib/i18n";
 import type { Qraft } from "@/lib/useQraft";
 import { AlertIcon, CheckIcon, CopyIcon, DownloadIcon, LockIcon, ShareIcon } from "./Icons";
 import styles from "./Preview.module.css";
-
-const noop = () => () => {};
 
 export type ExportAction = "png" | "svg" | "copy" | "share";
 
@@ -27,7 +25,6 @@ export function Preview({
 }) {
   const box = useRef<HTMLDivElement>(null);
   const inst = useRef<QRCodeStyling | null>(null);
-  const canShare = useSyncExternalStore(noop, () => typeof navigator.share === "function", () => false);
   const { data, style, logoUrl, payload, scan } = q;
 
   useEffect(() => {
@@ -50,7 +47,6 @@ export function Preview({
     };
   }, [data, style, logoUrl]);
 
-  const empty = payload.kind === "empty";
   const err = payload.kind === "wifiError" || q.tooLong;
   const off = !data || busy;
 
@@ -60,7 +56,7 @@ export function Preview({
         <div ref={box} className={styles.qr} hidden={!data} />
         {!data && (
           <div className={styles.placeholder}>
-            <p>{empty ? L.emptyPreview : err ? L.exportErr : L.emptyPreview}</p>
+            {q.loaded && <p>{err ? L.exportErr : L.emptyPreview}</p>}
           </div>
         )}
       </div>
@@ -88,7 +84,7 @@ export function Preview({
           <DownloadIcon size={18} />
           {L.downloadPng}
         </button>
-        <div className={styles.secondary} data-count={canShare ? 3 : 2}>
+        <div className={styles.secondary}>
           <button disabled={off} onClick={() => onAction("svg")}>
             <DownloadIcon size={18} />
             SVG
@@ -97,14 +93,11 @@ export function Preview({
             <CopyIcon size={18} />
             {L.copyImage}
           </button>
-          {canShare && (
-            <button disabled={off} onClick={() => onAction("share")}>
-              <ShareIcon size={18} />
-              {L.share}
-            </button>
-          )}
+          <button disabled={off} onClick={() => onAction("share")}>
+            <ShareIcon size={18} />
+            {L.share}
+          </button>
         </div>
-        {!data && <p className={styles.offNote}>{err ? L.exportErr : L.exportOff}</p>}
       </div>
 
       <p className={styles.privacy}>

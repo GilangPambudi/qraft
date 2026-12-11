@@ -82,7 +82,6 @@ export function AppShell() {
   const closeDialog = useCallback(() => setDialog(null), []);
 
   useEffect(() => {
-    if (wide) return;
     const el = viewport.current;
     if (!el) return;
     const ro = new ResizeObserver(() => {
@@ -92,7 +91,7 @@ export function AppShell() {
     ro.observe(el);
     panelRefs.current.forEach((p) => p && ro.observe(p));
     return () => ro.disconnect();
-  }, [wide]);
+  }, []);
 
   const tabs = [L.tabContent, L.tabStyle, L.tabLogo, L.tabExport];
   const pos = Math.max(0, Math.min(3, tab - drag / width));
@@ -117,6 +116,10 @@ export function AppShell() {
           return;
         }
       } else {
+        if (typeof navigator.share !== "function") {
+          toast(L.shareUnsupported, "error");
+          return;
+        }
         const blob = await renderBlob(q.data, q.style, q.logoUrl, pngSize, "png");
         const file = new File([blob], `${base}.png`, { type: "image/png" });
         try {
@@ -138,6 +141,7 @@ export function AppShell() {
   };
 
   const onPointerDown = (e: React.PointerEvent) => {
+    if (window.matchMedia(WIDE).matches) return;
     const tag = (e.target as HTMLElement).tagName;
     if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
     gesture.current = { x: e.clientX, y: e.clientY, t: performance.now(), on: false, w: width };
@@ -222,6 +226,7 @@ export function AppShell() {
   return (
     <div className={styles.app}>
       <header className={styles.header}>
+        <div className={styles.headerInner}>
         <div className={styles.wordmark}>
           Qraft<span className={styles.dot}>.</span>
         </div>
@@ -235,16 +240,39 @@ export function AppShell() {
             <span className={styles.wideOnly}>{L.settings}</span>
           </button>
         </div>
+        </div>
       </header>
 
-      {wide ? (
-        <main className={styles.wideMain}>
-          <aside className={styles.wideAside}>{preview}</aside>
-          <div className={styles.sections}>
+      <main className={styles.main}>
+        <aside className={styles.aside}>{preview}</aside>
+        <div
+          ref={viewport}
+          className={styles.viewport}
+          style={{ height: heights[tab] ? heights[tab] : undefined }}
+          onPointerDown={onPointerDown}
+          onPointerMove={onPointerMove}
+          onPointerUp={onPointerUp}
+          onPointerCancel={onPointerUp}
+          onClickCapture={onClickCapture}
+        >
+          <div
+            className={styles.track}
+            style={{ transform: `translateX(calc(${-tab * 25}% + ${drag}px))`, transition: dragging ? "none" : undefined }}
+          >
             {tabs.map((label, i) => {
               const Icon = TAB_ICONS[i];
+              const hidden = !wide && i !== tab;
               return (
-                <section key={label} className={styles.section} aria-label={label}>
+                <section
+                  key={label}
+                  ref={(el) => {
+                    panelRefs.current[i] = el;
+                  }}
+                  className={styles.panel}
+                  aria-label={label}
+                  aria-hidden={hidden || undefined}
+                  inert={hidden && !dragging}
+                >
                   <h2 className={styles.sectionTitle}>
                     <Icon size={20} />
                     {label}
@@ -254,45 +282,10 @@ export function AppShell() {
               );
             })}
           </div>
-        </main>
-      ) : (
-        <main className={styles.main}>
-          {preview}
-          <div
-            ref={viewport}
-            className={styles.viewport}
-            style={{ height: heights[tab] ? heights[tab] : undefined }}
-            onPointerDown={onPointerDown}
-            onPointerMove={onPointerMove}
-            onPointerUp={onPointerUp}
-            onPointerCancel={onPointerUp}
-            onClickCapture={onClickCapture}
-          >
-            <div
-              className={styles.track}
-              style={{ transform: `translateX(calc(${-tab * 25}% + ${drag}px))`, transition: dragging ? "none" : undefined }}
-            >
-              {tabs.map((label, i) => (
-                <section
-                  key={label}
-                  ref={(el) => {
-                    panelRefs.current[i] = el;
-                  }}
-                  className={styles.panel}
-                  aria-label={label}
-                  aria-hidden={i !== tab}
-                  inert={i !== tab && !dragging}
-                >
-                  {panels[i]}
-                </section>
-              ))}
-            </div>
-          </div>
-        </main>
-      )}
+        </div>
+      </main>
 
-      {!wide && (
-        <nav className={styles.bottomNav} aria-label={L.sections}>
+      <nav className={styles.bottomNav} aria-label={L.sections}>
           <span
             className={styles.indicator}
             style={{ transform: `translateX(${pos * 100}%)`, transition: dragging ? "none" : undefined }}
@@ -314,7 +307,6 @@ export function AppShell() {
             );
           })}
         </nav>
-      )}
 
       {sheet === "settings" && (
         <Sheet title={L.settings} closeLabel={L.close} onClose={closeSheet}>

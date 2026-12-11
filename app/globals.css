@@ -63,10 +63,22 @@
   box-sizing: border-box;
 }
 
+[hidden] {
+  display: none !important;
+}
+
+html.lang-wait body {
+  visibility: hidden;
+}
+
 html,
 body {
   margin: 0;
   height: 100%;
+}
+
+html {
+  scrollbar-gutter: stable;
 }
 
 body {
