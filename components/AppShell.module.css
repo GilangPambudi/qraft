@@ -96,7 +96,6 @@
   grid-template-columns: repeat(4, minmax(0, 1fr));
   background: var(--float);
   backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
   border: 1px solid var(--border);
   border-radius: 9999px;
   box-shadow: var(--shadow-lg);

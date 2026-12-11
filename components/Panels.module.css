@@ -46,6 +46,10 @@
   justify-content: center;
 }
 
+.corner[data-dim="true"] {
+  border-color: var(--track);
+}
+
 .corner span {
   width: 10px;
   height: 10px;

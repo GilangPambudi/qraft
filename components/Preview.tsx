@@ -47,7 +47,6 @@ export function Preview({
     };
   }, [data, style, logoUrl]);
 
-  const err = payload.kind === "wifiError" || q.tooLong;
   const off = !data || busy;
 
   return (
@@ -56,7 +55,7 @@ export function Preview({
         <div ref={box} className={styles.qr} hidden={!data} />
         {!data && (
           <div className={styles.placeholder}>
-            {q.loaded && <p>{err ? L.exportErr : L.emptyPreview}</p>}
+            {q.loaded && <p>{payload.kind === "wifiError" ? L.wifiNeedPass : q.tooLong ? L.exportErr : L.emptyPreview}</p>}
           </div>
         )}
       </div>
@@ -89,9 +88,9 @@ export function Preview({
             <DownloadIcon size={18} />
             SVG
           </button>
-          <button disabled={off} onClick={() => onAction("copy")}>
+          <button disabled={off} onClick={() => onAction("copy")} aria-label={L.copyImage}>
             <CopyIcon size={18} />
-            {L.copyImage}
+            {L.copyShort}
           </button>
           <button className={styles.share} disabled={off} onClick={() => onAction("share")}>
             <ShareIcon size={18} />

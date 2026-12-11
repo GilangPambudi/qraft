@@ -28,7 +28,9 @@ type P = { q: Qraft; L: Strings };
 export function ContentPanel({ q, L }: P) {
   const { content, setContent, payload } = q;
   const [showPass, setShowPass] = useState(false);
-  const set = (patch: Partial<typeof content>) => setContent((c) => ({ ...c, ...patch }));
+  const [passTouched, setPassTouched] = useState(false);
+  const passError = payload.kind === "wifiError" && (passTouched || content.wifi.password.length > 0);
+  const set =(patch: Partial<typeof content>) => setContent((c) => ({ ...c, ...patch }));
   const setWifi = (patch: Partial<typeof content.wifi>) => setContent((c) => ({ ...c, wifi: { ...c.wifi, ...patch } }));
 
   const paste = async () => {
@@ -105,14 +107,15 @@ export function ContentPanel({ q, L }: P) {
                   type={showPass ? "text" : "password"}
                   autoComplete="off"
                   value={content.wifi.password}
-                  aria-invalid={payload.kind === "wifiError"}
+                  aria-invalid={passError}
+                  onBlur={() => setPassTouched(true)}
                   onChange={(e) => setWifi({ password: e.target.value })}
                 />
                 <Button onClick={() => setShowPass((v) => !v)} aria-label={showPass ? L.hide : L.show}>
                   <EyeIcon size={18} />
                 </Button>
               </div>
-              {payload.kind === "wifiError" && <Hint tone="error">{L.wifiNeedPass}</Hint>}
+              {passError && <Hint tone="error">{L.wifiNeedPass}</Hint>}
             </>
           )}
           <Switch label={L.wifiHidden} sub={L.wifiHiddenSub} checked={content.wifi.hidden} onChange={(hidden) => setWifi({ hidden })} />
@@ -148,8 +151,8 @@ function CornerGlyph({ outer, inner }: { outer?: CornerOuter; inner?: CornerInne
   const o = outer === "dot" ? "50%" : outer === "extra-rounded" ? "30%" : "2px";
   const i = inner === "dot" ? "50%" : "1px";
   return (
-    <span className={styles.corner} style={{ borderRadius: o, opacity: inner ? 0.35 : 1 }} aria-hidden="true">
-      <span style={{ borderRadius: i, opacity: inner ? 1 : 1 }} />
+    <span className={styles.corner} data-dim={!!inner} style={{ borderRadius: o }} aria-hidden="true">
+      <span style={{ borderRadius: i }} />
     </span>
   );
 }
@@ -165,6 +168,7 @@ export function StylePanel({ q, L, onPresets, onReset }: P & { onPresets: () => 
         {!style.gradient && (
           <ColorField
             label={L.dotColor}
+            hideLabel
             value={style.dotColor}
             swatches={DOT_SWATCHES}
             onChange={(dotColor) => set({ dotColor })}
@@ -203,7 +207,7 @@ export function StylePanel({ q, L, onPresets, onReset }: P & { onPresets: () => 
       <Group title={L.bgColor}>
         <Switch label={L.transparent} sub={L.transparentSub} checked={style.transparent} onChange={(transparent) => set({ transparent })} />
         {!style.transparent && (
-          <ColorField label={L.bgColor} value={style.bgColor} swatches={BG_SWATCHES} onChange={(bgColor) => set({ bgColor })} L={L} />
+          <ColorField label={L.bgColor} hideLabel value={style.bgColor} swatches={BG_SWATCHES} onChange={(bgColor) => set({ bgColor })} L={L} />
         )}
       </Group>
 

@@ -136,12 +136,14 @@ export function ColorField({
   swatches,
   onChange,
   L,
+  hideLabel,
 }: {
   label: string;
   value: string;
   swatches: string[];
   onChange: (v: string) => void;
   L: Strings;
+  hideLabel?: boolean;
 }) {
   const [draft, setDraft] = useState<string | null>(null);
   const [picking, setPicking] = useState(false);
@@ -151,7 +153,7 @@ export function ColorField({
   const hexLabel = L.hex;
   return (
     <div className={styles.color}>
-      <span className={styles.label}>{label}</span>
+      {!hideLabel && <span className={styles.label}>{label}</span>}
       <div className={styles.swatches} role="radiogroup" aria-label={label}>
         {swatches.map((c) => (
           <button

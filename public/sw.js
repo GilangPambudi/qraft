@@ -1,4 +1,4 @@
-const CACHE = "qraft-v1";
+const CACHE = "qraft-v2";
 
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(CACHE).then((c) => c.addAll(["/", "/manifest.webmanifest", "/icon.svg"])).then(() => self.skipWaiting()));
