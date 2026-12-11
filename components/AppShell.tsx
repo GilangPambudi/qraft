@@ -80,6 +80,14 @@ export function AppShell() {
   const closeSheet = useCallback(() => setSheet(null), []);
   const closeDialog = useCallback(() => setDialog(null), []);
 
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 10);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   useEffect(() => {
     const el = viewport.current;
     if (!el) return;
@@ -224,7 +232,7 @@ export function AppShell() {
 
   return (
     <div className={styles.app}>
-      <header className={styles.header}>
+      <header className={styles.header} data-scrolled={scrolled}>
         <div className={styles.headerInner}>
         <div className={styles.wordmark}>
           Qraft<span className={styles.dot}>.</span>

@@ -9,7 +9,8 @@
   top: 0;
   z-index: 10;
   flex: none;
-  background: var(--page);
+  background: var(--float);
+  backdrop-filter: blur(12px);
 }
 
 .headerInner {
@@ -89,12 +90,12 @@
   left: 50%;
   bottom: 16px;
   transform: translateX(-50%);
-  width: min(312px, calc(100% - 32px));
+  width: min(95%, 448px);
   height: 64px;
   padding: 4px;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  background: var(--float);
+  background: var(--float-nav);
   backdrop-filter: blur(12px);
   border: 1px solid var(--border);
   border-radius: 9999px;
@@ -109,7 +110,8 @@
   width: calc((100% - 8px) / 4);
   height: calc(100% - 8px);
   border-radius: 9999px;
-  background: var(--action);
+  background: var(--indicator);
+  box-shadow: var(--indicator-shadow);
   transition: transform 500ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -361,15 +363,30 @@ button.row:hover {
   }
 
   .header {
-    border-bottom: 1px solid var(--border);
-    background: var(--bg);
+    position: fixed;
+    top: 16px;
+    left: 50%;
+    z-index: 30;
+    width: min(calc(100% - 64px), 1136px);
+    transform: translateX(-50%);
+    background: var(--float-rest);
+    backdrop-filter: blur(4px);
+    border: 1px solid transparent;
+    border-radius: 9999px;
+    transition: width 500ms ease-in-out, background-color 500ms ease-in-out, border-color 500ms ease-in-out, box-shadow 500ms ease-in-out, backdrop-filter 500ms ease-in-out;
+  }
+
+  .header[data-scrolled="true"] {
+    width: min(calc(100% - 128px), 1072px);
+    background: var(--float);
+    backdrop-filter: blur(12px);
+    border-color: var(--border);
+    box-shadow: var(--shadow-lg);
   }
 
   .headerInner {
-    height: 72px;
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 0 20px 0 32px;
+    height: 64px;
+    padding: 0 12px 0 28px;
   }
 
   .main {
@@ -377,7 +394,7 @@ button.row:hover {
     grid-template-columns: 320px minmax(0, 1fr);
     align-items: start;
     gap: 32px;
-    padding: 24px 32px 48px;
+    padding: 112px 32px 48px;
     width: 100%;
     max-width: 1200px;
     margin: 0 auto;
@@ -385,7 +402,7 @@ button.row:hover {
 
   .aside {
     position: sticky;
-    top: 97px;
+    top: 112px;
   }
 
   .viewport {

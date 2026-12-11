@@ -199,6 +199,6 @@
 
 @media (min-width: 768px) {
   .stage {
-    width: min(100%, 320px, max(160px, calc(100dvh - 420px)));
+    width: min(100%, 320px, max(160px, calc(100dvh - 436px)));
   }
 }
