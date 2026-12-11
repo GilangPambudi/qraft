@@ -1,0 +1,92 @@
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.inline {
+  display: flex;
+  gap: 8px;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.start {
+  align-self: flex-start;
+}
+
+.labelOnly {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--body);
+  margin-bottom: -8px;
+}
+
+.glyph {
+  display: grid;
+  grid-template-columns: repeat(3, 10px);
+  grid-template-rows: repeat(3, 10px);
+  gap: 2px;
+}
+
+.glyph span {
+  background: var(--ink);
+}
+
+.corner {
+  width: 30px;
+  height: 30px;
+  border: 4px solid var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.corner span {
+  width: 10px;
+  height: 10px;
+  background: var(--ink);
+}
+
+.drop {
+  min-height: 140px;
+  border: 1px dashed var(--muted);
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: var(--body);
+  transition: background-color 300ms ease;
+}
+
+.drop:hover {
+  background: var(--chip);
+}
+
+.dropTitle {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.logoRow {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.logoThumb {
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--chip);
+  flex: none;
+}
