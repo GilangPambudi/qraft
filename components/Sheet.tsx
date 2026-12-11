@@ -10,10 +10,11 @@ type SheetProps = {
   closeLabel: string;
   onClose: () => void;
   footer?: React.ReactNode;
+  live?: boolean;
   children: React.ReactNode;
 };
 
-export function Sheet({ title, description, closeLabel, onClose, footer, children }: SheetProps) {
+export function Sheet({ title, description, closeLabel, onClose, footer, live, children }: SheetProps) {
   const [open, setOpen] = useState(false);
   const [drag, setDrag] = useState(0);
   const start = useRef<{ y: number; t: number } | null>(null);
@@ -69,7 +70,7 @@ export function Sheet({ title, description, closeLabel, onClose, footer, childre
   };
 
   return (
-    <div className={styles.root} data-open={open}>
+    <div className={styles.root} data-open={open} data-live={live || undefined}>
       <div className={styles.scrim} onClick={dismiss} />
       <div
         className={styles.panel}

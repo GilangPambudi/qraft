@@ -37,6 +37,16 @@
   transform: none;
 }
 
+.root[data-live] .scrim {
+  background: transparent;
+  backdrop-filter: none;
+}
+
+.root[data-live] .panel {
+  bottom: 96px;
+  max-height: calc(100dvh - 176px);
+}
+
 .handleArea {
   flex: none;
   height: 24px;
@@ -109,6 +119,12 @@
 }
 
 @media (min-width: 768px) {
+  .root[data-live] .panel {
+    top: 96px;
+    bottom: 16px;
+    max-height: none;
+  }
+
   .panel {
     top: 16px;
     right: 16px;

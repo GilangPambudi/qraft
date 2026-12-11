@@ -32,6 +32,7 @@ Qraft makes static QR codes. The content is stored in the code itself, so it kee
 - Installs as an app and works offline
 - Works on phones and laptops: swipe between sections on a phone, one scrolling page beside the preview on a wider screen
 - Light and dark themes that can follow the system, English and Bahasa Indonesia
+- Liquid glass header and tab bar with real lens refraction in Chromium browsers (blur elsewhere), tunable in Settings
 
 ## How it works
 

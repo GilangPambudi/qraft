@@ -6,6 +6,10 @@ import { fmt, T, type Lang } from "@/lib/i18n";
 import { usePwa } from "@/lib/pwa";
 import { DEFAULT_STYLE } from "@/lib/qr";
 import { useSettings, type Theme } from "@/lib/settings";
+import { isRefractive } from "@/lib/glass";
+import { useGlassSettings } from "@/lib/glassSettings";
+import { useGlass } from "@/lib/useGlass";
+import { GlassSettingsPanel } from "./GlassSettingsPanel";
 import { useQraft, type HistoryView } from "@/lib/useQraft";
 import {
   ChevronIcon,
@@ -26,11 +30,13 @@ import { Sheet } from "./Sheet";
 import { Button, TextInput } from "./ui";
 import styles from "./AppShell.module.css";
 
-type SheetKind = "settings" | "about" | "history" | "presets" | "scan" | null;
+type SheetKind = "settings" | "about" | "history" | "presets" | "scan" | "glass" | null;
 type DialogKind = "clear" | "reset" | null;
 
 const TAB_ICONS = [LinkIcon, PaletteIcon, ImageIcon, DownloadIcon];
 const WIDE = "(min-width: 768px)";
+
+const noop = () => () => {};
 
 function subscribeWide(cb: () => void) {
   const m = window.matchMedia(WIDE);
@@ -80,13 +86,12 @@ export function AppShell() {
   const closeSheet = useCallback(() => setSheet(null), []);
   const closeDialog = useCallback(() => setDialog(null), []);
 
-  const [scrolled, setScrolled] = useState(false);
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 10);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  const { glass, setGlass, applyPreset, resetGlass } = useGlassSettings();
+  const headerRef = useRef<HTMLElement>(null);
+  const navRef = useRef<HTMLElement>(null);
+  useGlass(headerRef, glass, wide);
+  useGlass(navRef, glass, !wide);
+  const refractive = useSyncExternalStore(noop, isRefractive, () => true);
 
   useEffect(() => {
     const el = viewport.current;
@@ -232,7 +237,13 @@ export function AppShell() {
 
   return (
     <div className={styles.app}>
-      <header className={styles.header} data-scrolled={scrolled}>
+      {glass.scrollEdge && (
+        <>
+          <div className={styles.edgeTop} aria-hidden="true" />
+          <div className={styles.edgeBottom} aria-hidden="true" />
+        </>
+      )}
+      <header ref={headerRef} className={styles.header}>
         <div className={styles.headerInner}>
         <div className={styles.wordmark}>
           Qraft<span className={styles.dot}>.</span>
@@ -292,28 +303,30 @@ export function AppShell() {
         </div>
       </main>
 
-      <nav className={styles.bottomNav} aria-label={L.sections}>
-          <span
-            className={styles.indicator}
-            style={{ transform: `translateX(${pos * 100}%)`, transition: dragging ? "none" : undefined }}
-          />
-          {tabs.map((label, i) => {
-            const Icon = TAB_ICONS[i];
-            const active = Math.round(pos) === i;
-            return (
-              <button
-                key={label}
-                className={styles.tabButton}
-                data-active={active}
-                aria-current={active ? "page" : undefined}
-                onClick={() => setTab(i)}
-              >
+      <nav ref={navRef} className={styles.bottomNav} aria-label={L.sections}>
+        <span
+          className={styles.indicator}
+          style={{ transform: `translateX(${pos * 100}%)`, transition: dragging ? "none" : undefined }}
+        />
+        {tabs.map((label, i) => {
+          const Icon = TAB_ICONS[i];
+          const active = Math.round(pos) === i;
+          return (
+            <button
+              key={label}
+              className={styles.tabButton}
+              data-active={active}
+              aria-current={active ? "page" : undefined}
+              onClick={() => setTab(i)}
+            >
+              <span className={styles.tabTarget}>
                 <Icon />
-                <span>{label}</span>
-              </button>
-            );
-          })}
-        </nav>
+              </span>
+              <span>{label}</span>
+            </button>
+          );
+        })}
+      </nav>
 
       {sheet === "settings" && (
         <Sheet title={L.settings} closeLabel={L.close} onClose={closeSheet}>
@@ -349,6 +362,13 @@ export function AppShell() {
                 <small>{pwa.offlineReady ? L.offlineSub : L.offlinePending}</small>
               </span>
             </div>
+            <button className={styles.row} onClick={() => setSheet("glass")}>
+              <span className={styles.rowText}>
+                <span>{L.glass}</span>
+                <small>{L.glassSub}</small>
+              </span>
+              <ChevronIcon />
+            </button>
             <button className={styles.row} onClick={() => setSheet("about")}>
               <span className={styles.rowText}>
                 <span>{L.about}</span>
@@ -357,6 +377,19 @@ export function AppShell() {
               <ChevronIcon />
             </button>
           </div>
+        </Sheet>
+      )}
+
+      {sheet === "glass" && (
+        <Sheet title={L.glass} description={L.glassSub} closeLabel={L.close} onClose={closeSheet} live>
+          <GlassSettingsPanel
+            L={L}
+            glass={glass}
+            refractive={refractive}
+            setGlass={setGlass}
+            applyPreset={applyPreset}
+            resetGlass={resetGlass}
+          />
         </Sheet>
       )}
 
