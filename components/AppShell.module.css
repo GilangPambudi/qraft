@@ -373,11 +373,10 @@ button.row:hover {
     backdrop-filter: blur(4px);
     border: 1px solid transparent;
     border-radius: 9999px;
-    transition: width 500ms ease-in-out, background-color 500ms ease-in-out, border-color 500ms ease-in-out, box-shadow 500ms ease-in-out, backdrop-filter 500ms ease-in-out;
+    transition: background-color 500ms ease-in-out, border-color 500ms ease-in-out, box-shadow 500ms ease-in-out, backdrop-filter 500ms ease-in-out;
   }
 
   .header[data-scrolled="true"] {
-    width: min(calc(100% - 128px), 1072px);
     background: var(--float);
     backdrop-filter: blur(12px);
     border-color: var(--border);
