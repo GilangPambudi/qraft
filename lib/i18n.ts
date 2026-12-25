@@ -171,6 +171,7 @@ const en = {
   justNow: "Just now",
   newVersion: "A new version is ready.",
   reload: "Reload",
+  refreshing: "Refreshing…",
 };
 
 const id: typeof en = {
@@ -344,6 +345,7 @@ const id: typeof en = {
   justNow: "Baru saja",
   newVersion: "Versi baru sudah siap.",
   reload: "Muat ulang",
+  refreshing: "Memuat ulang…",
 };
 
 export const T = { en, id };

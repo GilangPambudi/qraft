@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import { useLayer } from "@/lib/useLayer";
 import { CloseIcon } from "./Icons";
 import styles from "./Overlays.module.css";
 
@@ -21,20 +22,15 @@ export function Modal({
   footer: React.ReactNode;
 }) {
   const [open, setOpen] = useState(false);
-  const closeRef = useRef(onClose);
-  useEffect(() => {
-    closeRef.current = onClose;
-  }, [onClose]);
+  const panel = useRef<HTMLDivElement>(null);
+  useLayer(panel, onClose);
 
   useEffect(() => {
     const id = requestAnimationFrame(() => setOpen(true));
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && closeRef.current();
-    window.addEventListener("keydown", onKey);
     const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     return () => {
       cancelAnimationFrame(id);
-      window.removeEventListener("keydown", onKey);
       document.body.style.overflow = prev;
     };
   }, []);
@@ -42,7 +38,7 @@ export function Modal({
   return createPortal(
     <div className={styles.dialogRoot} data-open={open}>
       <div className={styles.scrim} onClick={onClose} />
-      <div className={styles.dialog} role={role} aria-modal="true" aria-label={title}>
+      <div ref={panel} tabIndex={-1} className={styles.dialog} role={role} aria-modal="true" aria-label={title}>
         <div className={styles.dialogHead}>
           <h2 className={styles.dialogTitle}>{title}</h2>
           <button className={styles.x} onClick={onClose} aria-label={closeLabel}>

@@ -204,28 +204,6 @@
   margin-top: 0;
 }
 
-.segmented {
-  display: flex;
-  gap: 8px;
-}
-
-.segment {
-  flex: 1;
-  height: 40px;
-  border-radius: 9999px;
-  border: 1px solid var(--border);
-  font-size: 14px;
-  font-weight: 500;
-  color: var(--body);
-  transition: background-color 300ms ease, color 300ms ease, border-color 300ms ease;
-}
-
-.segment[data-active="true"] {
-  background: var(--action);
-  border-color: var(--action);
-  color: var(--on-action);
-}
-
 .rows {
   margin-top: 20px;
   display: flex;
@@ -263,6 +241,11 @@ button.row:hover {
   font-size: 13px;
   font-weight: 400;
   color: var(--muted);
+}
+
+button.row:hover small,
+.itemMain:hover small {
+  color: var(--body);
 }
 
 .para {

@@ -26,6 +26,7 @@
   border-radius: 20px;
   box-shadow: var(--shadow-lg);
   overflow: hidden;
+  outline: none;
   opacity: 0;
   transform: scale(0.95);
   transition: opacity 200ms ease, transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
@@ -90,9 +91,14 @@
 }
 
 @media (hover: hover) {
-  .primary:hover {
+  .primary:hover:not(:disabled) {
     background: var(--action-hover);
   }
+}
+
+.primary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
 }
 
 .dialogFoot {
@@ -115,7 +121,7 @@
 
 .danger {
   background: var(--error);
-  color: #ffffff;
+  color: var(--on-error);
 }
 
 .outline {

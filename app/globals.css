@@ -20,7 +20,8 @@
   --ok-bg: #f0fdf4;
   --warn: #b45309;
   --warn-bg: #fffbeb;
-  --error: #dc2626;
+  --error: #b91c1c;
+  --on-error: #ffffff;
   --error-soft: #fef2f2;
   --checker: #e5e7eb;
   --float: rgba(255, 255, 255, 0.8);
@@ -56,6 +57,7 @@
   --warn: #fbbf24;
   --warn-bg: #262626;
   --error: #f87171;
+  --on-error: #0a0a0a;
   --error-soft: #262626;
   --checker: #262626;
   --float: rgba(10, 10, 10, 0.8);
@@ -88,6 +90,7 @@ body {
 
 html {
   scrollbar-gutter: stable;
+  overscroll-behavior-y: contain;
 }
 
 body {

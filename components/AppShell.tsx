@@ -26,8 +26,9 @@ import { Dialog } from "./Overlays";
 import { Toaster } from "./Toaster";
 import { ContentPanel, ExportPanel, LogoPanel, StylePanel } from "./Panels";
 import { Preview, type ExportAction } from "./Preview";
+import { PullRefresh } from "./PullRefresh";
 import { Sheet } from "./Sheet";
-import { Button, TextInput } from "./ui";
+import { Button, Segmented, TextInput } from "./ui";
 import styles from "./AppShell.module.css";
 
 type SheetKind = "settings" | "about" | "history" | "presets" | "scan" | "glass" | null;
@@ -243,6 +244,7 @@ export function AppShell() {
           <div className={styles.edgeBottom} aria-hidden="true" />
         </>
       )}
+      <PullRefresh L={L} enabled={!sheet && !dialog} />
       <header ref={headerRef} className={styles.header}>
         <div className={styles.headerInner}>
         <div className={styles.wordmark}>
@@ -331,21 +333,9 @@ export function AppShell() {
       {sheet === "settings" && (
         <Sheet title={L.settings} closeLabel={L.close} onClose={closeSheet}>
           <p className={styles.label}>{L.theme}</p>
-          <div className={styles.segmented} role="radiogroup" aria-label={L.theme}>
-            {themes.map(([value, label]) => (
-              <button key={value} role="radio" className={styles.segment} data-active={theme === value} aria-checked={theme === value} onClick={() => setTheme(value)}>
-                {label}
-              </button>
-            ))}
-          </div>
+          <Segmented label={L.theme} value={theme} options={themes} onChange={setTheme} />
           <p className={styles.label}>{L.language}</p>
-          <div className={styles.segmented} role="radiogroup" aria-label={L.language}>
-            {langs.map(([value, label]) => (
-              <button key={value} role="radio" className={styles.segment} data-active={lang === value} aria-checked={lang === value} onClick={() => setLang(value)}>
-                {label}
-              </button>
-            ))}
-          </div>
+          <Segmented label={L.language} value={lang} options={langs} onChange={setLang} />
           <div className={styles.rows}>
             {pwa.canInstall && (
               <button className={styles.row} onClick={pwa.install}>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useLayer } from "@/lib/useLayer";
 import { CloseIcon } from "./Icons";
 import styles from "./Sheet.module.css";
 
@@ -31,22 +32,15 @@ export function Sheet({ title, description, closeLabel, onClose, footer, live, c
     setOpen(false);
     setTimeout(() => close.current(), 300);
   };
-  const dismissRef = useRef(dismiss);
-  useEffect(() => {
-    dismissRef.current = dismiss;
-  });
+  const panel = useRef<HTMLDivElement>(null);
+  useLayer(panel, dismiss);
 
   useEffect(() => {
     const id = requestAnimationFrame(() => setOpen(true));
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") dismissRef.current();
-    };
-    window.addEventListener("keydown", onKey);
     const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     return () => {
       cancelAnimationFrame(id);
-      window.removeEventListener("keydown", onKey);
       document.body.style.overflow = prev;
     };
   }, []);
@@ -73,6 +67,8 @@ export function Sheet({ title, description, closeLabel, onClose, footer, live, c
     <div className={styles.root} data-open={open} data-live={live || undefined}>
       <div className={styles.scrim} onClick={dismiss} />
       <div
+        ref={panel}
+        tabIndex={-1}
         className={styles.panel}
         role="dialog"
         aria-modal="true"

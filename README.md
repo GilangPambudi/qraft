@@ -29,8 +29,9 @@ Qraft makes static QR codes. The content is stored in the code itself, so it kee
 - A scan check that reads the code back and tells you how to fix it when it may not scan
 - Download as PNG (512, 1024 or 2048 px) or SVG, copy the image, or share it from your phone, right under the preview
 - Saved styles, an automatic draft, and a history of up to 200 codes, kept only in your browser
-- Installs as an app and works offline
+- Installs as an app and works offline; pull down on a phone to refresh
 - Works on phones and laptops: swipe between sections on a phone, one scrolling page beside the preview on a wider screen
+- Works from the keyboard: arrow keys in every choice, and focus stays inside an open sheet or dialog
 - Light and dark themes that can follow the system, English and Bahasa Indonesia
 - Liquid glass header and tab bar with real lens refraction in Chromium browsers (blur elsewhere), tunable in Settings
 

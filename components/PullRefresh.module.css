@@ -1,0 +1,44 @@
+.pull {
+  position: fixed;
+  top: -40px;
+  left: 50%;
+  z-index: 40;
+  width: 40px;
+  height: 40px;
+  border-radius: 9999px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  box-shadow: var(--shadow-lg);
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1), opacity 300ms ease;
+}
+
+.pull[data-moving="true"] {
+  transition: none;
+}
+
+.icon {
+  display: grid;
+  color: var(--muted);
+}
+
+.icon[data-ready="true"] {
+  color: var(--accent);
+}
+
+.spin {
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  border: 2px solid var(--track);
+  border-top-color: var(--accent);
+  animation: spin 800ms linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

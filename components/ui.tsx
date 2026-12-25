@@ -3,6 +3,7 @@
 import { useState } from "react";
 import type { Strings } from "@/lib/i18n";
 import { isHex } from "@/lib/qr";
+import { onRadioKey, radioTab } from "@/lib/radio";
 import { ColorDialog } from "./ColorDialog";
 import styles from "./ui.module.css";
 
@@ -50,13 +51,15 @@ export function Segmented<V extends string>({
   onChange: (v: V) => void;
   label: string;
 }) {
+  const checked = options.findIndex(([v]) => v === value);
   return (
-    <div className={styles.segmented} role="radiogroup" aria-label={label}>
-      {options.map(([v, text]) => (
+    <div className={styles.segmented} role="radiogroup" aria-label={label} onKeyDown={onRadioKey}>
+      {options.map(([v, text], i) => (
         <button
           key={v}
           role="radio"
           aria-checked={value === v}
+          tabIndex={radioTab(i, checked)}
           className={styles.segment}
           data-active={value === v}
           onClick={() => onChange(v)}
@@ -154,12 +157,13 @@ export function ColorField({
   return (
     <div className={styles.color}>
       {!hideLabel && <span className={styles.label}>{label}</span>}
-      <div className={styles.swatches} role="radiogroup" aria-label={label}>
-        {swatches.map((c) => (
+      <div className={styles.swatches} role="radiogroup" aria-label={label} onKeyDown={onRadioKey}>
+        {swatches.map((c, i) => (
           <button
             key={c}
             role="radio"
             aria-checked={value.toLowerCase() === c}
+            tabIndex={radioTab(i, swatches.indexOf(value.toLowerCase()))}
             aria-label={c}
             className={styles.swatch}
             data-active={value.toLowerCase() === c}
@@ -240,12 +244,13 @@ export function ChoiceGrid<V extends string>({
   return (
     <div className={styles.choiceWrap}>
       <span className={styles.label}>{label}</span>
-      <div className={styles.choices} role="radiogroup" aria-label={label}>
-        {options.map((o) => (
+      <div className={styles.choices} role="radiogroup" aria-label={label} onKeyDown={onRadioKey}>
+        {options.map((o, i) => (
           <button
             key={o.v}
             role="radio"
             aria-checked={value === o.v}
+            tabIndex={radioTab(i, options.findIndex((x) => x.v === value))}
             className={styles.choice}
             data-active={value === o.v}
             onClick={() => onChange(o.v)}
